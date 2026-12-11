@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hinaya Consultancy website
 
-## Getting Started
+Marketing site for Hinaya Consultancy (Gurugram), built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and lucide-react icons.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (all pages are static)
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route         | File                              |
+| ------------- | --------------------------------- |
+| `/`           | `src/app/page.tsx`                |
+| `/about`      | `src/app/about/page.tsx`          |
+| `/services`   | `src/app/services/page.tsx`       |
+| `/industries` | `src/app/industries/page.tsx`     |
+| `/contact`    | `src/app/contact/page.tsx`        |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Almost all copy lives in **`src/lib/site.ts`**: contact details, office hours, the six service areas and their line items, industries, process steps, the comparison table and the FAQs. Change it there and every page updates.
 
-To learn more about Next.js, take a look at the following resources:
+Design tokens (colours, fonts, buttons, animations) are in `src/app/globals.css`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Things to confirm before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Office hours**: `site.hours` is a placeholder (Mon–Sat, 10 AM–7 PM).
+- **Domain**: `site.url` is set to `https://hinayaconsultancy.in` (used for SEO metadata, the sitemap and robots.txt).
+- **Fee wording**: the site says that government charges are shown separately and billed at actuals. Check that this matches how the firm actually quotes.
+- **Contact form**: there's no backend yet. Submitting opens WhatsApp (or the visitor's email app) with the enquiry filled in. To receive form submissions by email, add a route handler or Server Action that calls an email provider such as Resend or SMTP.
+- **Proof points**: there are no testimonials, client logos or project numbers yet, so nothing on the site is invented. Add real ones when the client has them.
