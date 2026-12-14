@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SamePageScrollTop } from "@/components/SamePageScrollTop";
 import { services, site } from "@/lib/site";
 
 const poppins = Poppins({
@@ -86,6 +87,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
+      // Lets Next.js turn off smooth scrolling while switching pages, so every page opens at the top instantly.
+      data-scroll-behavior="smooth"
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
@@ -105,6 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <SamePageScrollTop />
       </body>
     </html>
   );

@@ -59,7 +59,7 @@ export default function IndustriesPage() {
             {industries.map((ind) => {
               const Icon = ind.icon;
               return (
-                <li key={ind.slug} id={ind.slug} className="card card-hover scroll-mt-28 overflow-hidden">
+                <li key={ind.slug} id={ind.slug} className="card card-hover overflow-hidden">
                   <div className="relative h-56 overflow-hidden">
                     <Image
                       src={ind.image}

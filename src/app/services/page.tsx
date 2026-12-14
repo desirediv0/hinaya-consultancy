@@ -89,7 +89,7 @@ export default function ServicesPage() {
           <section
             key={s.slug}
             id={s.slug}
-            className={`section scroll-mt-28 ${i % 2 === 0 ? "bg-navy-50" : ""}`}
+            className={`section ${i % 2 === 0 ? "bg-navy-50" : ""}`}
             aria-labelledby={`${s.slug}-title`}
           >
             <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
