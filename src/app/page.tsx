@@ -1,360 +1,405 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, MapPin, ReceiptText, UserRound, X } from "lucide-react";
+import {
+  ArrowRight,
+  CircleCheck,
+  ClipboardCheck,
+  Factory,
+  MapPin,
+  Phone,
+  ReceiptText,
+  UserRound,
+} from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { ContactForm } from "@/components/ContactForm";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { FileTracker } from "@/components/FileTracker";
-import { Marquee } from "@/components/Marquee";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { SectionTitle } from "@/components/SectionTitle";
 import { SituationTabs } from "@/components/SituationTabs";
-import { StampBadge } from "@/components/StampBadge";
-import {
-  comparisons,
-  homeFaqs,
-  industries,
-  processSteps,
-  services,
-  totalServiceCount,
-  type Service,
-} from "@/lib/site";
+import { homeFaqs, images, industries, reasons, services, site, totalServiceCount } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const bento: { slug: string; span: string; tone: "dark" | "accent" | "light" | "plain" | "wide" }[] = [
-  { slug: "statutory-approvals", span: "lg:col-span-7", tone: "dark" },
-  { slug: "subsidies-incentives", span: "lg:col-span-5", tone: "accent" },
-  { slug: "land-advisory", span: "lg:col-span-4", tone: "light" },
-  { slug: "project-finance", span: "lg:col-span-4", tone: "plain" },
-  { slug: "industrial-insurance", span: "lg:col-span-4", tone: "light" },
-  { slug: "licences-registrations", span: "lg:col-span-12", tone: "wide" },
+const highlights = [
+  {
+    icon: ClipboardCheck,
+    title: "End-to-End Support",
+    text: "From land check and approvals to subsidy disbursement.",
+  },
+  {
+    icon: UserRound,
+    title: "Single Point of Contact",
+    text: "One relationship manager answerable for your file.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Transparent Fees",
+    text: "Our fee and government charges shown separately.",
+  },
+  {
+    icon: MapPin,
+    title: "Haryana & NCR",
+    text: "Projects across Haryana and the National Capital Region.",
+  },
 ];
 
-const toneClass = {
-  dark: "on-dark bg-forest text-paper",
-  accent: "bg-saffron text-ink",
-  light: "bg-paper-2 text-ink",
-  plain: "border border-line bg-paper text-ink",
-  wide: "border border-line bg-paper text-ink",
-};
-
-function ServiceCard({ service, index, span, tone }: { service: Service; index: number; span: string; tone: keyof typeof toneClass }) {
-  const Icon = service.icon;
-  const dark = tone === "dark";
-  const showChips = tone === "dark" || tone === "wide";
-  return (
-    <Link
-      href={`/services#${service.slug}`}
-      className={`reveal card-lift group relative flex ${tone === "wide" ? "min-h-[14rem]" : "min-h-[19rem]"} flex-col overflow-hidden rounded-[1.75rem] p-7 md:p-9 ${toneClass[tone]} ${span}`}
-    >
-      {dark ? <div className="blueprint-light absolute inset-0" aria-hidden="true" /> : null}
-      <div className="relative flex items-start justify-between">
-        <span
-          className={`grid h-14 w-14 place-items-center rounded-2xl ${
-            dark ? "bg-paper/10 text-saffron" : tone === "accent" ? "bg-ink text-saffron" : "bg-forest text-paper"
-          }`}
-        >
-          <Icon className="h-6 w-6" strokeWidth={1.75} />
-        </span>
-        <span className="flex items-center gap-3">
-          <span className={`font-mono text-xs ${dark ? "text-paper/50" : "text-ink/50"}`}>
-            0{index + 1} / 0{services.length}
-          </span>
-          <span
-            className={`grid h-11 w-11 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${
-              dark ? "bg-saffron text-ink" : tone === "accent" ? "bg-ink text-saffron" : "bg-ink text-paper"
-            }`}
-            aria-hidden="true"
-          >
-            <ArrowUpRight className="h-5 w-5" />
-          </span>
-        </span>
-      </div>
-      <div className={`relative mt-auto ${tone === "wide" ? "pt-6" : "pt-10"} ${tone === "wide" ? "lg:grid lg:grid-cols-12 lg:items-end lg:gap-10" : ""}`}>
-        <div className={tone === "wide" ? "lg:col-span-5" : ""}>
-          <h3 className="display text-3xl md:text-4xl">{service.title}</h3>
-          <p className={`mt-3 max-w-md leading-relaxed ${dark ? "text-paper/70" : "text-ink/70"}`}>{service.short}</p>
-        </div>
-        {showChips ? (
-          <ul className={`mt-6 flex flex-wrap gap-2 ${tone === "wide" ? "lg:col-span-7 lg:mt-0 lg:justify-end" : ""}`}>
-            {service.items.slice(0, tone === "wide" ? 9 : 8).map((it) => (
-              <li
-                key={it.name}
-                className={`rounded-full border px-3 py-1.5 text-xs ${
-                  dark ? "border-line-light text-paper/80" : "border-line text-ink-2"
-                }`}
-              >
-                {it.name}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    </Link>
-  );
-}
-
 export default function HomePage() {
-  const roundedCount = Math.floor(totalServiceCount / 5) * 5;
+  const serviceCount = `${Math.floor(totalServiceCount / 5) * 5}+`;
+  const stats = [
+    { value: String(services.length), label: "Service Areas" },
+    { value: serviceCount, label: "Services Offered" },
+    { value: String(industries.length), label: "Industries Served" },
+    { value: "1", label: "Point of Contact" },
+  ];
+
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-        <div
-          className="blueprint absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]"
-          aria-hidden="true"
+      <section className="relative isolate overflow-hidden bg-navy-900">
+        <Image
+          src={images.hero}
+          alt="Industrial processing plant"
+          fill
+          preload
+          sizes="100vw"
+          className="-z-10 object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="absolute -right-40 top-20 h-[32rem] w-[32rem] rounded-full bg-saffron/25 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-mint/70 blur-[120px]"
-        />
-
-        <div className="container-x relative grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/92 via-navy-900/75 to-navy-900/40" />
+        <div className="container-x grid items-center gap-12 pb-32 pt-16 md:pt-20 lg:grid-cols-12 lg:pb-40 lg:pt-24">
           <div className="lg:col-span-7">
-            <p className="eyebrow rise">Approvals · Subsidies · Finance — Gurugram, Haryana</p>
-            <h1
-              className="display rise mt-7 text-[3.1rem] sm:text-7xl xl:text-[6.1rem]"
-              style={{ "--d": "80ms" } as React.CSSProperties}
-            >
-              From <em>land</em> to <em>licence,</em> one desk owns your file.
-            </h1>
-            <p
-              className="rise mt-8 max-w-xl text-lg leading-relaxed text-ink-2 md:text-xl"
-              style={{ "--d": "180ms" } as React.CSSProperties}
-            >
-              Hinaya Consultancy handles the approvals, government incentives, project finance and insurance that a
-              new or growing unit needs. You deal with one person. We deal with the departments, banks and insurers
-              behind it.
+            <p className="inline-flex items-center gap-2 rounded-sm border-l-4 border-gold bg-white/10 px-4 py-2 font-heading text-sm font-medium text-white">
+              Industrial Approvals &amp; Subsidy Consultants, Gurugram
             </p>
-            <div className="rise mt-10 flex flex-wrap gap-3" style={{ "--d": "260ms" } as React.CSSProperties}>
-              <ButtonLink href="/contact">Discuss your project</ButtonLink>
-              <Link href="/services" className="btn btn-outline">
-                Explore services <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <ul
-              className="rise mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-3"
-              style={{ "--d": "340ms" } as React.CSSProperties}
-            >
+            <h1 className="mt-6 text-4xl font-bold leading-[1.15] !text-white md:text-5xl lg:text-[3.4rem]">
+              Approvals, Subsidies &amp; Project Finance for Industries in Haryana
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+              Hinaya Consultancy handles the land checks, statutory approvals, government incentives, bank finance
+              and insurance that a new or growing unit needs. You deal with one person. We coordinate with the
+              departments, banks and insurers.
+            </p>
+            <ul className="mt-7 grid max-w-2xl gap-3 text-white/90 sm:grid-cols-2">
               {[
-                { icon: UserRound, t: "One relationship manager on every file" },
-                { icon: ReceiptText, t: "Our fee and government charges shown separately" },
-                { icon: MapPin, t: "Projects across Haryana and the NCR" },
-              ].map(({ icon: I, t }) => (
-                <li key={t} className="flex items-start gap-3 text-sm leading-snug text-ink-2">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-paper">
-                    <I className="h-4 w-4" />
+                "CLU, building plan & fire NOC",
+                "CTE / CTO & factory licence",
+                "State & central subsidy claims",
+                "Project reports & bank loans",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2.5">
+                  <CircleCheck className="h-5 w-5 shrink-0 text-gold" /> {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/services">Our Services</ButtonLink>
+              <a href={site.phoneHref} className="btn btn-outline-white">
+                <Phone className="h-4 w-4" /> Call {site.phoneDisplay}
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-2xl md:p-8 lg:ml-auto">
+              <h2 className="text-xl font-bold md:text-2xl">Request a Callback</h2>
+              <p className="mt-1.5 text-sm text-muted">
+                Share a few details and our team will get in touch to discuss your project.
+              </p>
+              <span className="mt-4 block h-[3px] w-12 bg-gold" />
+              <div className="mt-5">
+                <ContactForm compact />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HIGHLIGHTS */}
+      <section className="relative z-10 -mt-20">
+        <div className="container-x">
+          <ul className="grid gap-px overflow-hidden rounded-lg bg-line shadow-[0_20px_50px_-25px_rgb(6_28_58/0.4)] sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 bg-white p-6 md:p-7">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-gold-50 text-gold-600">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="section">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+              <Image
+                src={images.aboutHome}
+                alt="Consultant reviewing project documents with a client"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 right-4 rounded-lg bg-navy-700 px-6 py-5 text-white shadow-xl md:-right-6">
+              <p className="font-heading text-3xl font-bold text-gold">{serviceCount}</p>
+              <p className="text-sm text-white/85">Services under one roof</p>
+            </div>
+            <span className="absolute -left-3 -top-3 -z-10 hidden h-32 w-32 rounded-lg bg-gold/25 md:block" />
+          </div>
+
+          <div className="pt-6 lg:pt-0">
+            <SectionTitle
+              label="About Us"
+              title="Your Partner for Industrial Approvals and Government Incentives"
+            />
+            <div className="prose-body mt-6 text-[1.02rem] leading-relaxed text-muted">
+              <p>
+                Setting up or expanding an industrial unit means dealing with several government departments, banks
+                and insurers, often all at once. Delays usually happen in the gaps between them.
+              </p>
+              <p>
+                At Hinaya Consultancy, land advisory, approvals, subsidies, finance and insurance are handled by one
+                team. Every client gets a single relationship manager and a clear plan from the first site visit to
+                the final renewal.
+              </p>
+            </div>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              {[
+                "Land due diligence",
+                "Statutory approvals",
+                "Subsidy & incentive claims",
+                "Project reports & loans",
+                "Industrial insurance",
+                "Licences & registrations",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2.5 font-medium text-navy-900">
+                  <CircleCheck className="h-5 w-5 shrink-0 text-gold-600" /> {t}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/about" variant="navy" className="mt-9">
+              More About Us
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="section bg-navy-50">
+        <div className="container-x">
+          <SectionTitle
+            center
+            label="Our Services"
+            title="Complete Support for Setting Up and Running Your Unit"
+            text="Take a single service or hand us the entire project. Either way, you get one point of contact and a written plan."
+          />
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((s) => {
+              const Icon = s.icon;
+              return (
+                <article key={s.slug} className="card card-hover group flex flex-col overflow-hidden">
+                  <div className="relative h-44 overflow-hidden">
+                    <Image
+                      src={s.image}
+                      alt={s.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-navy-900/20" />
+                  </div>
+                  <div className="relative flex flex-1 flex-col p-6 pt-10">
+                    <span className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-md bg-navy-700 text-gold shadow-lg">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="text-xl font-semibold">{s.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{s.short}</p>
+                    <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm text-body">
+                      {s.items.slice(0, 3).map((it) => (
+                        <li key={it.name} className="flex items-center gap-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {it.name}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/services#${s.slug}`}
+                      className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy-700 hover:text-gold-600"
+                    >
+                      View Details <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="bg-navy-700">
+        <div className="container-x grid grid-cols-2 gap-y-8 py-12 md:py-14 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`text-center ${i % 2 === 1 ? "border-l border-white/15" : ""} ${i === 2 ? "lg:border-l lg:border-white/15" : ""}`}
+            >
+              <p className="font-heading text-4xl font-bold text-gold md:text-5xl">{s.value}</p>
+              <p className="mt-2 text-sm font-medium uppercase tracking-wide text-white/80">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY US */}
+      <section className="section">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionTitle
+              label="Why Choose Us"
+              title="Why Clients Choose Hinaya Consultancy"
+              text="When land, approvals, finance and subsidies sit with different consultants, nobody owns the whole picture. We do."
+            />
+            <ul className="mt-9 space-y-6">
+              {reasons.map((r, i) => (
+                <li key={r.title} className="flex gap-5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-navy-700 font-heading text-sm font-bold text-gold">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  {t}
+                  <div>
+                    <h3 className="text-lg font-semibold">{r.title}</h3>
+                    <p className="mt-1 leading-relaxed text-muted">{r.text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="rise relative lg:col-span-5" style={{ "--d": "300ms" } as React.CSSProperties}>
-            <div className="relative mx-auto max-w-md lg:ml-auto">
-              <FileTracker />
-              <StampBadge size={128} className="absolute -bottom-12 -left-10 hidden sm:block" />
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+              <Image
+                src={images.whyUs}
+                alt="Engineers inspecting an industrial construction site"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-lg bg-white p-5 shadow-xl md:left-8 md:right-auto">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-gold text-navy-900">
+                <Factory className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="font-heading font-semibold text-navy-900">From land to licence</p>
+                <p className="text-sm text-muted">One team for your whole project</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <Marquee />
-
-      {/* PRACTICE AREAS */}
-      <section className="container-x py-24 md:py-32">
-        <SectionHeading
-          eyebrow="What we handle"
-          title={
-            <>
-              Six practice areas. <em>One</em> accountable team.
-            </>
-          }
-          text={`Land, approvals, incentives, finance, insurance and registrations are connected. A delay in one holds up the next. That's why we run them as a single project, with ${roundedCount}+ services under one roof.`}
-        />
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-12 md:gap-5">
-          {bento.map((b, position) => {
-            const service = services.find((s) => s.slug === b.slug)!;
-            return (
-              <ServiceCard
-                key={b.slug}
-                service={service}
-                index={position}
-                span={`${b.span} ${b.tone === "wide" ? "md:col-span-2" : ""}`}
-                tone={b.tone}
-              />
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SITUATIONS */}
-      <section className="relative bg-paper-2 py-24 md:py-32">
+      {/* HOW CAN WE HELP */}
+      <section className="section bg-navy-50">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="Start where you are"
-            title={
-              <>
-                Where is your project <em>right now?</em>
-              </>
-            }
-            text="Most people come to us at one of these six moments. Pick the one closest to yours to see the questions we usually hear and how we help."
+          <SectionTitle
+            center
+            label="How Can We Help"
+            title="Where Does Your Project Stand Today?"
+            text="Select the situation closest to yours to see the questions we usually hear and how we help."
           />
-          <div className="reveal mt-14">
+          <div className="mt-12">
             <SituationTabs />
           </div>
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="container-x py-24 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="reveal lg:col-span-4">
-            <p className="eyebrow">Why one desk</p>
-            <h2 className="display mt-5 text-4xl md:text-5xl">
-              Five consultants, <em>five excuses.</em>
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink-2">
-              When land, approvals, finance and subsidies sit with different people, gaps open up between them. Our
-              job is to close those gaps before they cost you time or money.
-            </p>
-            <div className="mt-10 hidden lg:block">
-              <StampBadge size={150} />
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <div className="hidden grid-cols-2 gap-4 px-2 pb-4 font-mono text-xs uppercase tracking-[0.18em] text-muted md:grid">
-              <span>When the work is split</span>
-              <span>With Hinaya</span>
-            </div>
-            <ul className="space-y-3">
-              {comparisons.map((c, i) => (
-                <li key={c.withUs} className="reveal grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
-                  <div className="flex items-start gap-4 bg-paper p-5 md:p-6">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-muted">
-                      <X className="h-3.5 w-3.5" />
-                    </span>
-                    <p className="leading-relaxed text-muted">{c.without}</p>
-                  </div>
-                  <div className="flex items-start gap-4 bg-mint/60 p-5 md:p-6">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-paper">
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                    </span>
-                    <p className="font-medium leading-relaxed text-forest">
-                      <span className="mr-2 font-mono text-xs text-forest-3">0{i + 1}</span>
-                      {c.withUs}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* PROCESS */}
-      <section className="px-3 md:px-5">
-        <div className="on-dark grain relative overflow-hidden rounded-[2rem] bg-ink py-24 text-paper md:rounded-[2.75rem] md:py-32">
-          <div className="blueprint-light absolute inset-0" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-forest-3/50 blur-[120px]"
+      <section className="section">
+        <div className="container-x">
+          <SectionTitle
+            center
+            label="Our Process"
+            title="How We Work With You"
+            text="Every engagement follows the same clear steps, so you always know what is happening and what comes next."
           />
-          <div className="container-x relative">
-            <SectionHeading
-              light
-              eyebrow="How we work"
-              title={
-                <>
-                  Six steps. <em>No surprises.</em>
-                </>
-              }
-              text="Every engagement follows the same rhythm, so you always know what's happening, who is doing it and what comes next."
-            />
-            <ol className="mt-16 grid gap-px overflow-hidden rounded-[1.75rem] border border-line-light bg-line-light md:grid-cols-2 lg:grid-cols-3">
-              {processSteps.map((s, i) => (
-                <li key={s.title} className="reveal group relative bg-ink p-8 transition-colors duration-300 hover:bg-forest md:p-10">
-                  <span className="display block text-7xl text-saffron/90 transition-transform duration-500 group-hover:-translate-y-1">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-8 text-2xl font-medium">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-paper/65">{s.text}</p>
-                </li>
-              ))}
-            </ol>
+          <div className="mt-14">
+            <ProcessSteps />
           </div>
         </div>
       </section>
 
       {/* INDUSTRIES */}
-      <section className="container-x py-24 md:py-32">
-        <SectionHeading
-          eyebrow="Industries"
-          title={
-            <>
-              Built for the businesses that <em>build things.</em>
-            </>
-          }
-          text={
-            <>
-              Each sector has its own approvals, its own incentives and its own sticking points. We know where they
-              are.{" "}
-              <Link href="/industries" className="font-medium text-forest underline decoration-saffron decoration-2 underline-offset-4">
-                See all industries
-              </Link>
-            </>
-          }
-        />
-        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((ind) => {
-            const Icon = ind.icon;
-            return (
-              <li key={ind.slug} className="reveal">
-                <Link
-                  href={`/industries#${ind.slug}`}
-                  className="group flex h-full flex-col rounded-[1.5rem] border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:bg-ink hover:text-paper"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-paper-2 text-forest transition-colors group-hover:bg-saffron group-hover:text-ink">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} />
-                    </span>
-                    <ArrowUpRight className="h-5 w-5 opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
-                  </div>
-                  <h3 className="mt-8 text-lg font-medium leading-snug">{ind.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted transition-colors group-hover:text-paper/60">
-                    {ind.blurb}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <section className="section bg-navy-50">
+        <div className="container-x">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionTitle
+              label="Industries We Serve"
+              title="Experience Across Sectors"
+              text="Each sector has its own approvals and incentives. We know where the common sticking points are."
+            />
+            <ButtonLink href="/industries" variant="outline" className="shrink-0">
+              View All Industries
+            </ButtonLink>
+          </div>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <li key={ind.slug}>
+                  <Link
+                    href={`/industries#${ind.slug}`}
+                    className="group relative block aspect-[4/3] overflow-hidden rounded-lg"
+                  >
+                    <Image
+                      src={ind.image}
+                      alt={ind.name}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/30 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-gold text-navy-900">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h3 className="text-base font-semibold leading-snug !text-white">{ind.name}</h3>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-line">
-        <div className="container-x grid gap-12 py-24 md:py-32 lg:grid-cols-12">
-          <div className="reveal lg:col-span-4">
-            <p className="eyebrow">Common questions</p>
-            <h2 className="display mt-5 text-4xl md:text-5xl">
-              Things people ask us <em>first.</em>
-            </h2>
-            <p className="mt-6 leading-relaxed text-ink-2">
-              Can&apos;t find your question?{" "}
-              <Link href="/contact" className="font-medium text-forest underline decoration-saffron decoration-2 underline-offset-4">
-                Ask us directly
-              </Link>
-              .
-            </p>
+      <section className="section">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionTitle
+              label="FAQs"
+              title="Frequently Asked Questions"
+              text="Answers to the questions clients most often ask before getting started."
+            />
+            <div className="mt-8 rounded-lg bg-navy-700 p-7 text-white">
+              <h3 className="text-xl font-semibold !text-white">Still have a question?</h3>
+              <p className="mt-2 text-white/75">Speak to our team directly. We are happy to help.</p>
+              <a href={site.phoneHref} className="mt-5 flex items-center gap-3 font-heading text-lg font-semibold text-gold">
+                <Phone className="h-5 w-5" /> {site.phoneDisplay}
+              </a>
+              <a href={site.emailHref} className="mt-2 block text-white/85 hover:text-gold">
+                {site.email}
+              </a>
+            </div>
           </div>
-          <div className="reveal lg:col-span-8">
+          <div className="lg:col-span-7">
             <Faq items={homeFaqs} />
           </div>
         </div>

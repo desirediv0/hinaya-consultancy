@@ -1,26 +1,24 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "dark" | "accent";
+  variant?: "gold" | "navy" | "outline" | "outline-white";
   className?: string;
-  external?: boolean;
+  arrow?: boolean;
 };
 
-export function ButtonLink({ href, children, variant = "dark", className = "", external }: Props) {
+export function ButtonLink({ href, children, variant = "gold", className = "", arrow = true }: Props) {
   const cls = `btn btn-${variant} ${className}`;
   const inner = (
     <>
-      <span>{children}</span>
-      <span className="btn-icon">
-        <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
-      </span>
+      {children}
+      {arrow ? <ArrowRight className="h-4 w-4" /> : null}
     </>
   );
-  if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
+  if (/^(https?:|tel:|mailto:)/.test(href)) {
     return (
       <a
         href={href}

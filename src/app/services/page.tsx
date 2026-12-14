@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, Check, FilePenLine, MessagesSquare, ReceiptIndianRupee } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CircleCheck, FilePenLine, MessagesSquare, Phone, ReceiptIndianRupee } from "lucide-react";
+import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBand } from "@/components/CtaBand";
-import { PageHero } from "@/components/PageHero";
-import { SectionHeading } from "@/components/SectionHeading";
-import { services, totalServiceCount } from "@/lib/site";
+import { PageBanner } from "@/components/PageBanner";
+import { SectionTitle } from "@/components/SectionTitle";
+import { images, services, site, totalServiceCount } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,160 +17,173 @@ export const metadata: Metadata = {
 const fees = [
   {
     icon: MessagesSquare,
-    title: "Conversation first",
-    text: "We start with a call to understand your project. You're under no obligation to go further.",
+    title: "Initial Discussion",
+    text: "We begin with a conversation to understand your project. There is no obligation to proceed.",
   },
   {
     icon: FilePenLine,
-    title: "Written quote",
+    title: "Written Quotation",
     text: "Scope, exclusions, timelines and our professional fee, all in writing before any work begins.",
   },
   {
     icon: ReceiptIndianRupee,
-    title: "Government charges at actuals",
+    title: "Government Fees at Actuals",
     text: "Statutory fees and department charges are listed separately and billed at actuals.",
   },
 ];
 
 export default function ServicesPage() {
-  const count = Math.floor(totalServiceCount / 5) * 5;
+  const count = `${Math.floor(totalServiceCount / 5) * 5}+`;
   return (
     <>
-      <PageHero
+      <PageBanner
+        title="Our Services"
         crumb="Services"
-        eyebrow="Services"
-        title={
-          <>
-            What your unit needs from the <em>government,</em> the bank and the insurer.
-          </>
-        }
-        text={`${count}+ services across ${services.length} practice areas. Pick one, or let us run the whole project. Either way you get one point of contact and a written plan.`}
+        image={images.bannerServices}
+        text={`${count} services across ${services.length} practice areas, delivered by one accountable team.`}
       />
 
-      {/* Sticky category nav */}
-      <div className="sticky top-[4.9rem] z-30 border-y border-line bg-paper/85 backdrop-blur-xl md:top-[5.4rem]">
-        <nav aria-label="Service categories" className="container-x">
-          <ul className="-mx-1 flex gap-1 overflow-x-auto py-3">
-            {services.map((s, i) => (
-              <li key={s.slug} className="shrink-0">
-                <a
-                  href={`#${s.slug}`}
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm text-ink-2 transition-colors hover:bg-ink hover:text-paper"
-                >
-                  <span className="font-mono text-[0.65rem] text-saffron-2">0{i + 1}</span>
-                  {s.title}
-                </a>
-              </li>
-            ))}
+      {/* OVERVIEW */}
+      <section className="section">
+        <div className="container-x">
+          <SectionTitle
+            center
+            label="What We Do"
+            title="Everything Your Unit Needs from the Government, the Bank and the Insurer"
+            text="Choose a single service or let us manage the entire project. Click a service area to read more."
+          />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <li key={s.slug}>
+                  <a
+                    href={`#${s.slug}`}
+                    className="card card-hover group flex h-full items-center gap-4 p-5"
+                  >
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-navy-700 text-gold transition-colors group-hover:bg-gold group-hover:text-navy-900">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="flex-1">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">
+                        Service {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="mt-0.5 block font-heading text-[1.05rem] font-semibold text-navy-900">
+                        {s.title}
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted transition-colors group-hover:text-gold-600" />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
-        </nav>
-      </div>
+        </div>
+      </section>
 
+      {/* SERVICE DETAILS */}
       {services.map((s, i) => {
         const Icon = s.icon;
+        const flip = i % 2 === 1;
         return (
           <section
             key={s.slug}
             id={s.slug}
-            className={`scroll-mt-40 py-20 md:py-28 ${i % 2 === 1 ? "bg-paper-2" : ""}`}
+            className={`section scroll-mt-28 ${i % 2 === 0 ? "bg-navy-50" : ""}`}
             aria-labelledby={`${s.slug}-title`}
           >
-            <div className="container-x grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div className="reveal lg:sticky lg:top-44">
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest text-paper">
-                      <Icon className="h-6 w-6" strokeWidth={1.75} />
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-                      Practice area 0{i + 1}
-                    </span>
+            <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className={`lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
+                <div className="lg:sticky lg:top-28">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                    <Image
+                      src={s.image}
+                      alt={s.title}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <h2 id={`${s.slug}-title`} className="display mt-8 text-4xl md:text-[3.25rem]">
-                    {s.title}
-                  </h2>
-                  <p className="mt-5 text-lg leading-relaxed text-ink-2">{s.intro}</p>
-                  <div className="mt-8 flex gap-4 rounded-2xl bg-mint/70 p-5">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-paper">
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                    </span>
-                    <p className="leading-relaxed text-forest">
-                      <span className="block font-mono text-[0.65rem] uppercase tracking-[0.18em] text-forest-3">
-                        What you get
-                      </span>
-                      {s.outcome}
-                    </p>
+                  <div className="mt-5 rounded-lg border-l-4 border-gold bg-white p-5 shadow-sm">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gold-600">What you get</p>
+                    <p className="mt-1 font-medium leading-relaxed text-navy-900">{s.outcome}</p>
                   </div>
-                  <Link href="/contact" className="btn btn-dark mt-8">
-                    <span>Ask about {s.title.toLowerCase()}</span>
-                    <span className="btn-icon">
-                      <ArrowUpRight className="h-4 w-4" />
+                  <div className="mt-5 flex items-center gap-4 rounded-lg bg-navy-700 p-5 text-white">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-gold text-navy-900">
+                      <Phone className="h-5 w-5" />
                     </span>
-                  </Link>
+                    <div>
+                      <p className="text-sm text-white/75">Need help with {s.title.toLowerCase()}?</p>
+                      <a href={site.phoneHref} className="font-heading text-lg font-semibold hover:text-gold">
+                        {site.phoneDisplay}
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <ul className="lg:col-span-7">
-                {s.items.map((item, j) => (
-                  <li
-                    key={item.name}
-                    className="reveal group grid grid-cols-[auto_1fr] gap-x-5 border-b border-line py-6 first:border-t md:grid-cols-[3rem_1fr_auto] md:py-7"
-                  >
-                    <span className="pt-1 font-mono text-xs text-muted">
-                      {String(i + 1).padStart(2, "0")}.{String(j + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="text-xl font-medium transition-colors group-hover:text-forest-3 md:text-2xl">
-                        {item.name}
-                      </h3>
-                      <p className="mt-2 max-w-xl leading-relaxed text-ink-2">{item.desc}</p>
-                    </div>
-                    <span className="hidden h-10 w-10 place-items-center self-center rounded-full border border-line opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:border-ink group-hover:opacity-100 md:grid">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div className={`lg:col-span-7 ${flip ? "lg:order-1" : ""}`}>
+                <div className="flex items-center gap-4">
+                  <span className="grid h-14 w-14 place-items-center rounded-md bg-navy-700 text-gold">
+                    <Icon className="h-7 w-7" />
+                  </span>
+                  <span className="label">Service {String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h2 id={`${s.slug}-title`} className="mt-5 text-3xl font-bold md:text-4xl">
+                  {s.title}
+                </h2>
+                <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">{s.intro}</p>
+
+                <h3 className="mt-9 text-lg font-semibold">What this service covers</h3>
+                <ul className="mt-5 grid gap-4 md:grid-cols-2">
+                  {s.items.map((item) => (
+                    <li key={item.name} className="flex gap-3 rounded-lg border border-line bg-white p-4">
+                      <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
+                      <div>
+                        <p className="font-heading font-semibold text-navy-900">{item.name}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{item.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink href="/contact" variant="navy" className="mt-8">
+                  Enquire About This Service
+                </ButtonLink>
+              </div>
             </div>
           </section>
         );
       })}
 
       {/* FEES */}
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="section">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="How fees work"
-            title={
-              <>
-                Clear on cost <em>before</em> we start.
-              </>
-            }
-            text="You'll never be surprised by an invoice. Here's how every engagement is priced."
+          <SectionTitle
+            center
+            label="Our Fees"
+            title="Clear on Cost Before We Start"
+            text="You will never be surprised by an invoice. This is how every engagement is priced."
           />
-          <ol className="mt-14 grid gap-4 md:grid-cols-3">
-            {fees.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <li key={f.title} className="reveal card-lift relative rounded-[1.5rem] border border-line bg-paper p-8">
-                  <span className="display absolute right-7 top-5 text-6xl text-paper-3">0{i + 1}</span>
-                  <Icon className="relative h-7 w-7 text-forest-3" strokeWidth={1.6} />
-                  <h3 className="relative mt-10 text-2xl font-medium">{f.title}</h3>
-                  <p className="relative mt-3 leading-relaxed text-ink-2">{f.text}</p>
-                </li>
-              );
-            })}
+          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+            {fees.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="card card-hover relative p-8">
+                <span className="absolute right-6 top-6 font-heading text-4xl font-bold text-navy-100">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="grid h-14 w-14 place-items-center rounded-md bg-gold-50 text-gold-600">
+                  <Icon className="h-7 w-7" />
+                </span>
+                <h3 className="mt-6 text-xl font-semibold">{title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
       <CtaBand
-        title={
-          <>
-            Not sure which service <em>you need?</em>
-          </>
-        }
-        text="That's normal. Tell us about the site and what you plan to do there, and we'll work out the list for you."
+        title="Not sure which service you need?"
+        text="That is completely normal. Tell us about your site and what you plan to do there, and we will work out the list for you."
       />
     </>
   );

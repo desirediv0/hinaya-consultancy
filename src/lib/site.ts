@@ -16,6 +16,22 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+/** Stock photography (Unsplash licence). Replace with the client's own photos when available. */
+export const UNSPLASH_QUERY = "?auto=format&fit=crop&w=1920&q=80";
+const photo = (id: string) => `https://images.unsplash.com/photo-${id}${UNSPLASH_QUERY}`;
+
+export const images = {
+  hero: photo("1513828583688-c52646db42da"),
+  aboutHome: photo("1454165804606-c3d57bc86b40"),
+  whyUs: photo("1541888946425-d81bb19240f5"),
+  aboutPage: photo("1551836022-d5d88e9218df"),
+  bannerAbout: photo("1517048676732-d65bc937f952"),
+  bannerServices: photo("1503387762-592deb58ef4e"),
+  bannerIndustries: photo("1564182842519-8a3b2af3e228"),
+  bannerContact: photo("1521791136064-7986c2920216"),
+  cta: photo("1567789884554-0b844b597180"),
+};
+
 export const site = {
   name: "Hinaya Consultancy",
   shortName: "Hinaya",
@@ -56,6 +72,7 @@ export type Service = {
   slug: string;
   title: string;
   icon: LucideIcon;
+  image: string;
   short: string;
   intro: string;
   outcome: string;
@@ -67,6 +84,7 @@ export const services: Service[] = [
     slug: "land-advisory",
     title: "Land Advisory",
     icon: MapPinned,
+    image: photo("1504307651254-35680f356dfd"),
     short: "Find out what a plot can legally become before you pay for it.",
     intro:
       "A lot of project delays begin at the land stage. Before you sign, we check the zoning, road access, the approvals a plot will need and whether it falls in an incentive zone, so the unit you have in mind can actually be built there.",
@@ -98,6 +116,7 @@ export const services: Service[] = [
     slug: "statutory-approvals",
     title: "Statutory Approvals",
     icon: Stamp,
+    image: photo("1450101499163-c8848c66ca85"),
     short: "CLU, building plans, pollution consents, fire and factory licences, filed in the right order.",
     intro:
       "Departments expect approvals in a set sequence, and one missing document can hold up everything after it. We plan that sequence, prepare the drawings and documents, file each application and follow it until the approval is issued.",
@@ -153,6 +172,7 @@ export const services: Service[] = [
     slug: "subsidies-incentives",
     title: "Subsidies & Incentives",
     icon: BadgeIndianRupee,
+    image: photo("1554224155-6726b3ff858f"),
     short: "Find out which state and central schemes you qualify for, then get the claim paid.",
     intro:
       "Incentives depend on location, sector, investment size and timing. We map what you qualify for before the money is spent, keep the records each scheme asks for, and follow your claims until they are paid.",
@@ -196,6 +216,7 @@ export const services: Service[] = [
     slug: "project-finance",
     title: "Project Finance",
     icon: Landmark,
+    image: photo("1600880292203-757bb62b4baf"),
     short: "Bank-ready project reports and the right loan structure for your unit.",
     intro:
       "Banks move faster when the project report answers their questions before they ask them. We prepare the numbers, approach suitable lenders and stay on the file until sanction and disbursement.",
@@ -231,6 +252,7 @@ export const services: Service[] = [
     slug: "industrial-insurance",
     title: "Industrial Insurance",
     icon: ShieldCheck,
+    image: photo("1586528116311-ad8dd3c8310d"),
     short: "Cover that fits how your plant actually runs, and help when you need to claim.",
     intro:
       "Most units are either under-insured or paying for cover they do not need. We review your assets and operations, recommend cover from multiple insurers, and stand with you during surveys and claims.",
@@ -274,6 +296,7 @@ export const services: Service[] = [
     slug: "licences-registrations",
     title: "Licences & Registrations",
     icon: ScrollText,
+    image: photo("1556761175-5973dc0f32e7"),
     short: "The registrations every business needs, done once and kept current.",
     intro:
       "Small registrations cause big problems when they lapse. We set them up correctly, keep a renewal calendar for you and make sure nothing expires in the middle of a subsidy claim or bank review.",
@@ -310,6 +333,7 @@ export type Industry = {
   slug: string;
   name: string;
   icon: LucideIcon;
+  image: string;
   blurb: string;
   focus: string[];
 };
@@ -319,6 +343,7 @@ export const industries: Industry[] = [
     slug: "food-agro",
     name: "Food & Agro Processing",
     icon: Wheat,
+    image: photo("1574943320219-553eb213f72d"),
     blurb: "Flour and rice mills, dairy, spices, bakeries and cold storage.",
     focus: ["FSSAI licence", "CTE / CTO", "Food processing incentives", "Boiler & fire approvals"],
   },
@@ -326,6 +351,7 @@ export const industries: Industry[] = [
     slug: "engineering-auto",
     name: "Engineering & Auto Components",
     icon: Cog,
+    image: photo("1567789884554-0b844b597180"),
     blurb: "Machine shops, forging, fabrication and component suppliers across the Gurugram–Manesar–Bawal belt.",
     focus: ["Factory licence", "Plan approval", "Capital subsidy", "Machinery finance"],
   },
@@ -333,6 +359,7 @@ export const industries: Industry[] = [
     slug: "warehousing-logistics",
     name: "Warehousing & Logistics",
     icon: Warehouse,
+    image: photo("1586528116311-ad8dd3c8310d"),
     blurb: "Warehouses, fulfilment centres, cold chains and transport hubs.",
     focus: ["CLU", "Building plan", "Fire NOC", "WDRA registration", "Highway access"],
   },
@@ -340,6 +367,7 @@ export const industries: Industry[] = [
     slug: "pharma-chemicals",
     name: "Pharma, Chemicals & Plastics",
     icon: FlaskConical,
+    image: photo("1581093450021-4a7360e9a6b5"),
     blurb: "Formulations, speciality chemicals, packaging and polymer units.",
     focus: ["Pollution consents", "Hazardous waste authorisation", "Fire NOC", "Environmental clearance"],
   },
@@ -347,6 +375,7 @@ export const industries: Industry[] = [
     slug: "textiles-apparel",
     name: "Textiles & Apparel",
     icon: Shirt,
+    image: photo("1489987707025-afc232f7ea0f"),
     blurb: "Garment exporters, processing houses, home textiles and yarn units.",
     focus: ["SGST reimbursement", "Interest subsidy", "EPF & ESIC", "Import Export Code"],
   },
@@ -354,6 +383,7 @@ export const industries: Industry[] = [
     slug: "electronics-electricals",
     name: "Electronics & Electricals",
     icon: Cpu,
+    image: photo("1581091226825-a6a2a5aee158"),
     blurb: "Assembly lines, cables, lighting, appliances and component manufacturing.",
     focus: ["Factory licence", "Quality certifications", "Technology reimbursement", "Working capital"],
   },
@@ -361,6 +391,7 @@ export const industries: Industry[] = [
     slug: "recycling-energy",
     name: "Recycling & Clean Energy",
     icon: Recycle,
+    image: photo("1497435334941-8c899ee9e8e9"),
     blurb: "Plastic and metal recycling, biofuel, solar and waste processing units.",
     focus: ["Waste authorisations", "CTE / CTO", "Green project finance", "Land feasibility"],
   },
@@ -368,6 +399,7 @@ export const industries: Industry[] = [
     slug: "real-estate-commercial",
     name: "Real Estate & Commercial",
     icon: Building,
+    image: photo("1560179707-f14e90ef3623"),
     blurb: "Industrial parks, plotted colonies, commercial complexes and hospitality projects.",
     focus: ["Colony licences", "Building plans", "Occupation certificate", "Road access permissions"],
   },
@@ -400,26 +432,26 @@ export const processSteps = [
   },
 ];
 
-export const comparisons = [
+export const reasons = [
   {
-    without: "Land is bought first, and zoning problems show up later.",
-    withUs: "The plot is checked before you pay the token amount.",
+    title: "Land checked before you buy",
+    text: "Zoning, access and approval requirements are verified before you pay the token amount.",
   },
   {
-    without: "Approvals are filed out of order, and documents get redone.",
-    withUs: "Applications are sequenced from day one.",
+    title: "Approvals filed in the right order",
+    text: "Applications are sequenced from day one, so documents don't have to be prepared twice.",
   },
   {
-    without: "The bank asks for a project report nobody has prepared.",
-    withUs: "The DPR is ready alongside the loan application.",
+    title: "Bank-ready project reports",
+    text: "Your DPR is prepared alongside the loan application, not after the bank asks for it.",
   },
   {
-    without: "A subsidy is missed because nobody checked eligibility before investing.",
-    withUs: "Eligibility is mapped before any money is spent.",
+    title: "Subsidy eligibility mapped in advance",
+    text: "We confirm which schemes apply before money is spent, so no incentive is missed.",
   },
   {
-    without: "Three consultants, and each one blames the others.",
-    withUs: "One named owner is accountable for the entire file.",
+    title: "One accountable relationship manager",
+    text: "A single named person is responsible for your entire file, from start to finish.",
   },
 ];
 

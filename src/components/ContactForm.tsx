@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronDown, Mail, Send } from "lucide-react";
 import { services, site } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type Status = { kind: "idle" } | { kind: "error"; msg: string } | { kind: "sent"; via: "whatsapp" | "email" };
 
 const field =
-  "w-full rounded-xl border border-line bg-paper px-4 py-3.5 text-[0.95rem] outline-none transition-colors placeholder:text-muted/70 focus:border-forest-3 focus:bg-white focus:ring-4 focus:ring-forest-3/10";
+  "w-full rounded-md border border-line bg-white px-4 py-3 text-[0.95rem] text-body outline-none transition-colors placeholder:text-muted/70 focus:border-navy-600 focus:ring-3 focus:ring-navy-600/10";
 
-export function ContactForm() {
+/**
+ * Enquiry form. There is no backend: on submit it opens WhatsApp (or the visitor's
+ * email app) with the details filled in. `compact` renders the short hero version.
+ */
+export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const id = useId();
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,7 +28,7 @@ export function ContactForm() {
     const name = get("name");
     const phone = get("phone");
     if (!name || !/^[+\d][\d\s-]{8,15}$/.test(phone)) {
-      setStatus({ kind: "error", msg: "Please add your name and a valid phone number." });
+      setStatus({ kind: "error", msg: "Please enter your name and a valid mobile number." });
       return;
     }
 
@@ -35,7 +40,6 @@ export function ContactForm() {
       get("location") && `Project location: ${get("location")}`,
       get("message") && `\n${get("message")}`,
     ].filter(Boolean);
-
     const body = `Hello Hinaya Consultancy,\n\n${lines.join("\n")}`;
 
     if (via === "whatsapp") {
@@ -47,41 +51,65 @@ export function ContactForm() {
     setStatus({ kind: "sent", via });
   };
 
+  const label = "mb-1.5 block text-sm font-medium text-navy-900";
+
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium">Your name *</span>
-          <input name="name" required autoComplete="name" placeholder="Full name" className={field} />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium">Mobile number *</span>
+    <form onSubmit={onSubmit} noValidate className={compact ? "space-y-3" : "space-y-4"}>
+      <div className={compact ? "space-y-3" : "grid gap-4 sm:grid-cols-2"}>
+        <div>
+          <label htmlFor={`${id}-name`} className={compact ? "sr-only" : label}>
+            Your name *
+          </label>
+          <input id={`${id}-name`} name="name" required autoComplete="name" placeholder="Your name *" className={field} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-phone`} className={compact ? "sr-only" : label}>
+            Mobile number *
+          </label>
           <input
+            id={`${id}-phone`}
             name="phone"
             required
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="+91"
+            placeholder="Mobile number *"
             className={field}
           />
-        </label>
+        </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium">Email</span>
-          <input name="email" type="email" autoComplete="email" placeholder="you@company.com" className={field} />
+
+      {compact ? null : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${id}-email`} className={label}>
+              Email
+            </label>
+            <input
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor={`${id}-location`} className={label}>
+              Project location
+            </label>
+            <input id={`${id}-location`} name="location" placeholder="District / industrial area" className={field} />
+          </div>
+        </div>
+      )}
+
+      <div>
+        <label htmlFor={`${id}-service`} className={compact ? "sr-only" : label}>
+          Service required
         </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium">Project location</span>
-          <input name="location" placeholder="District / industrial area" className={field} />
-        </label>
-      </div>
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium">What do you need help with?</span>
         <span className="relative block">
-          <select name="service" defaultValue="" className={`${field} appearance-none pr-11`}>
-            <option value="">Not sure yet</option>
+          <select id={`${id}-service`} name="service" defaultValue="" className={`${field} appearance-none pr-11`}>
+            <option value="">{compact ? "Service required (optional)" : "Not sure yet"}</option>
             {services.map((s) => (
               <option key={s.slug} value={s.title}>
                 {s.title}
@@ -90,45 +118,50 @@ export function ContactForm() {
           </select>
           <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         </span>
-      </label>
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium">Tell us about your project</span>
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-message`} className={compact ? "sr-only" : label}>
+          Project details
+        </label>
         <textarea
+          id={`${id}-message`}
           name="message"
-          rows={4}
-          placeholder="What are you planning, and where does it stand today?"
+          rows={compact ? 3 : 5}
+          placeholder="Briefly describe your project and where it stands today"
           className={`${field} resize-y`}
         />
-      </label>
+      </div>
 
       {status.kind === "error" ? (
-        <p role="alert" className="rounded-xl bg-saffron/15 px-4 py-3 text-sm text-ink">
+        <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {status.msg}
         </p>
       ) : null}
       {status.kind === "sent" ? (
-        <p role="status" className="rounded-xl bg-mint px-4 py-3 text-sm text-forest">
+        <p role="status" className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900">
           {status.via === "whatsapp"
-            ? "WhatsApp has opened with your details filled in. Press send there and we'll reply shortly."
-            : "Your email app has opened with your details filled in. Press send there and we'll reply shortly."}
+            ? "WhatsApp has opened with your details. Please press send there and our team will respond shortly."
+            : "Your email app has opened with your details. Please press send there and our team will respond shortly."}
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-        <button type="submit" value="whatsapp" className="btn btn-dark flex-1 justify-between">
-          <span className="flex items-center gap-2">
+      {compact ? (
+        <button type="submit" value="whatsapp" className="btn btn-gold w-full">
+          <Send className="h-4 w-4" /> Request a Callback
+        </button>
+      ) : (
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+          <button type="submit" value="whatsapp" className="btn btn-gold flex-1">
             <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
-          </span>
-          <span className="btn-icon">
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </button>
-        <button type="submit" value="email" className="btn btn-outline justify-center gap-2">
-          <Mail className="h-4 w-4" /> Send by email
-        </button>
-      </div>
+          </button>
+          <button type="submit" value="email" className="btn btn-outline flex-1">
+            <Mail className="h-4 w-4" /> Send by Email
+          </button>
+        </div>
+      )}
       <p className="text-xs leading-relaxed text-muted">
-        Your details are used only to respond to your enquiry. We don&apos;t share them with anyone.
+        Your details are used only to respond to your enquiry and are never shared.
       </p>
     </form>
   );

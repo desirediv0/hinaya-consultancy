@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronRight, CircleCheck, CircleQuestionMark } from "lucide-react";
 
 const situations = [
   {
@@ -103,7 +103,7 @@ export function SituationTabs() {
   const s = situations[active];
 
   const onKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
     e.preventDefault();
     const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
     const next = (active + dir + situations.length) % situations.length;
@@ -112,12 +112,12 @@ export function SituationTabs() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+    <div className="grid gap-6 lg:grid-cols-12">
       <div
         role="tablist"
         aria-label="Where is your project right now?"
         aria-orientation="vertical"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:col-span-5 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+        className="flex flex-col gap-2 lg:col-span-4"
       >
         {situations.map((item, i) => {
           const selected = i === active;
@@ -132,21 +132,14 @@ export function SituationTabs() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={onKey}
-              className={`group flex shrink-0 items-center gap-4 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 lg:px-5 lg:py-4 ${
+              className={`flex items-center justify-between gap-4 rounded-md border px-5 py-4 text-left font-heading text-[0.98rem] font-medium transition-colors ${
                 selected
-                  ? "border-ink bg-ink text-paper"
-                  : "border-line bg-paper text-ink hover:border-ink/40"
+                  ? "border-navy-700 bg-navy-700 text-white"
+                  : "border-line bg-white text-navy-900 hover:border-navy-200 hover:bg-navy-50"
               }`}
             >
-              <span className={`font-mono text-xs ${selected ? "text-saffron" : "text-muted"}`}>0{i + 1}</span>
-              <span className="whitespace-nowrap text-[0.98rem] font-medium lg:whitespace-normal lg:text-lg">
-                {item.label}
-              </span>
-              <ArrowUpRight
-                className={`ml-auto hidden h-4 w-4 transition-transform lg:block ${
-                  selected ? "rotate-45 text-saffron" : "opacity-40 group-hover:opacity-100"
-                }`}
-              />
+              {item.label}
+              <ChevronRight className={`h-4 w-4 shrink-0 ${selected ? "text-gold" : "text-muted"}`} />
             </button>
           );
         })}
@@ -156,49 +149,39 @@ export function SituationTabs() {
         id={`${base}-panel`}
         role="tabpanel"
         aria-labelledby={`${base}-tab-${active}`}
-        className="relative overflow-hidden rounded-[1.75rem] border border-line bg-paper p-6 md:p-10 lg:col-span-7"
+        className="rounded-lg border border-line bg-white p-6 shadow-sm md:p-9 lg:col-span-8"
       >
-        <div key={active} className="rise" style={{ animationDuration: "0.6s" }}>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Situation 0{active + 1}</p>
-          <h3 className="display mt-4 text-3xl md:text-[2.6rem]">{s.title}</h3>
-
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div>
-              <p className="flex items-center gap-2 text-sm font-semibold text-ink-2">
-                <MessageCircle className="h-4 w-4 text-saffron-2" /> What you&apos;re probably asking
-              </p>
-              <ul className="mt-4 space-y-3">
-                {s.asks.map((a) => (
-                  <li key={a} className="rounded-xl bg-paper-2 px-4 py-3 text-[0.95rem] leading-snug text-ink-2">
-                    &ldquo;{a}&rdquo;
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="flex items-center gap-2 text-sm font-semibold text-ink-2">
-                <Check className="h-4 w-4 text-forest-3" /> What we do
-              </p>
-              <ul className="mt-4 space-y-3">
-                {s.help.map((h) => (
-                  <li key={h} className="flex gap-3 text-[0.95rem] leading-snug">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-forest-3 text-paper">
-                      <Check className="h-3 w-3" strokeWidth={3} />
-                    </span>
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <h3 className="text-2xl font-bold md:text-[1.75rem]">{s.title}</h3>
+        <div className="mt-7 grid gap-8 md:grid-cols-2">
+          <div>
+            <p className="flex items-center gap-2 font-heading text-sm font-semibold uppercase tracking-wide text-gold-600">
+              <CircleQuestionMark className="h-4 w-4" /> Common questions
+            </p>
+            <ul className="mt-4 space-y-3">
+              {s.asks.map((a) => (
+                <li key={a} className="rounded-md border-l-4 border-gold bg-gold-50 px-4 py-3 text-[0.95rem] text-body">
+                  {a}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <Link href="/contact" className="btn btn-dark mt-10">
-            <span>{s.cta}</span>
-            <span className="btn-icon">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </Link>
+          <div>
+            <p className="flex items-center gap-2 font-heading text-sm font-semibold uppercase tracking-wide text-navy-700">
+              <CircleCheck className="h-4 w-4" /> How we help
+            </p>
+            <ul className="mt-4 space-y-3">
+              {s.help.map((h) => (
+                <li key={h} className="flex gap-3 text-[0.95rem] leading-snug">
+                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-navy-600" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+        <Link href="/contact" className="btn btn-navy mt-9">
+          {s.cta} <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </div>
   );

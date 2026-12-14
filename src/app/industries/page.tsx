@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
-import { PageHero } from "@/components/PageHero";
-import { SectionHeading } from "@/components/SectionHeading";
-import { industries } from "@/lib/site";
+import { PageBanner } from "@/components/PageBanner";
+import { SectionTitle } from "@/components/SectionTitle";
+import { images, industries } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
@@ -15,23 +16,23 @@ export const metadata: Metadata = {
 
 const projectTypes = [
   {
-    title: "Greenfield units",
-    text: "A new plant on new land. The full sequence, from land check and CLU to CTO, financing and the first subsidy claim.",
+    title: "Greenfield Units",
+    text: "A new plant on new land: land check and CLU through to CTO, financing and the first subsidy claim.",
   },
   {
     title: "Expansions",
-    text: "More capacity, new machinery or a new product line. Consent and licence amendments, expansion incentives and top-up funding.",
+    text: "More capacity, new machinery or a new product line: consent amendments, expansion incentives and top-up funding.",
   },
   {
-    title: "Acquired or leased units",
-    text: "Taking over an existing facility. We check what's valid, what's transferable and what has to be applied for again.",
+    title: "Acquired or Leased Units",
+    text: "Taking over an existing facility: what is valid, what can be transferred and what must be applied for again.",
   },
   {
-    title: "Warehouses & commercial sites",
-    text: "Logistics parks, cold chains and commercial buildings. Land use, building plans, fire safety and road access.",
+    title: "Warehouses & Commercial Sites",
+    text: "Logistics parks, cold chains and commercial buildings: land use, building plans, fire safety and road access.",
   },
   {
-    title: "Land & colony development",
+    title: "Land & Colony Development",
     text: "Industrial, commercial and residential plotted colonies, from feasibility through to licence.",
   },
 ];
@@ -39,120 +40,103 @@ const projectTypes = [
 export default function IndustriesPage() {
   return (
     <>
-      <PageHero
+      <PageBanner
+        title="Industries We Serve"
         crumb="Industries"
-        eyebrow="Industries"
-        title={
-          <>
-            Different sectors, <em>different</em> paperwork.
-          </>
-        }
-        text="A dairy needs different consents from a warehouse, and a garment exporter qualifies for different incentives from a recycling plant. Here's where we usually work, and what we usually handle."
+        image={images.bannerIndustries}
+        text="Different sectors need different consents and qualify for different incentives. Here is where we work most often."
       />
 
-      <section className="container-x pb-24 md:pb-32">
-        <ul className="grid gap-4 md:grid-cols-2">
-          {industries.map((ind, i) => {
-            const Icon = ind.icon;
-            const featured = i === 0 || i === 3 || i === 4 || i === 7;
-            return (
-              <li
-                key={ind.slug}
-                id={ind.slug}
-                className={`reveal card-lift group relative scroll-mt-32 overflow-hidden rounded-[1.75rem] p-7 md:p-10 ${
-                  featured ? "on-dark bg-forest text-paper" : "border border-line bg-paper-2"
-                }`}
-              >
-                {featured ? <div className="blueprint-light absolute inset-0" aria-hidden="true" /> : null}
-                <div className="relative flex items-start justify-between">
-                  <span
-                    className={`grid h-16 w-16 place-items-center rounded-2xl ${
-                      featured ? "bg-saffron text-ink" : "bg-forest text-paper"
-                    }`}
-                  >
-                    <Icon className="h-7 w-7" strokeWidth={1.6} />
-                  </span>
-                  <span className={`font-mono text-xs ${featured ? "text-paper/50" : "text-muted"}`}>
-                    {String(i + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <h2 className="display relative mt-12 text-3xl md:text-[2.6rem]">{ind.name}</h2>
-                <p className={`relative mt-3 max-w-md leading-relaxed ${featured ? "text-paper/70" : "text-ink-2"}`}>
-                  {ind.blurb}
-                </p>
-                <div className={`relative mt-8 border-t pt-6 ${featured ? "border-line-light" : "border-line"}`}>
-                  <p
-                    className={`font-mono text-[0.65rem] uppercase tracking-[0.2em] ${
-                      featured ? "text-mint/70" : "text-muted"
-                    }`}
-                  >
-                    What we usually handle
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {ind.focus.map((f) => (
-                      <li
-                        key={f}
-                        className={`rounded-full px-3 py-1.5 text-sm ${
-                          featured ? "bg-paper/10 text-paper" : "bg-paper text-ink-2"
-                        }`}
-                      >
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  href="/contact"
-                  className={`relative mt-8 inline-flex items-center gap-2 text-sm font-medium ${
-                    featured ? "text-saffron" : "text-forest"
-                  }`}
-                >
-                  <span className="link-underline">Discuss a project in this sector</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <section className="section">
+        <div className="container-x">
+          <SectionTitle
+            center
+            label="Sectors"
+            title="Sector Experience That Saves You Time"
+            text="A dairy needs different consents from a warehouse, and a garment exporter qualifies for different incentives from a recycling plant."
+          />
+          <ul className="mt-12 grid gap-8 md:grid-cols-2">
+            {industries.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <li key={ind.slug} id={ind.slug} className="card card-hover scroll-mt-28 overflow-hidden">
+                  <div className="relative h-56 overflow-hidden">
+                    <Image
+                      src={ind.image}
+                      alt={ind.name}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/70 to-transparent" />
+                    <span className="absolute bottom-4 left-6 grid h-14 w-14 place-items-center rounded-md bg-gold text-navy-900 shadow-lg">
+                      <Icon className="h-7 w-7" />
+                    </span>
+                  </div>
+                  <div className="p-6 md:p-8">
+                    <h2 className="text-2xl font-semibold">{ind.name}</h2>
+                    <p className="mt-2 leading-relaxed text-muted">{ind.blurb}</p>
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-gold-600">
+                      Key services for this sector
+                    </p>
+                    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {ind.focus.map((f) => (
+                        <li key={f} className="flex items-center gap-2 text-[0.95rem] text-body">
+                          <CircleCheck className="h-4 w-4 shrink-0 text-navy-600" /> {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href="/contact"
+                      className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy-700 hover:text-gold-600"
+                    >
+                      Discuss Your Project <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
-      {/* PROJECT TYPES */}
-      <section className="bg-paper-2 py-24 md:py-32">
+      <section className="section bg-navy-50">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="Project types"
-            title={
-              <>
-                Every kind of project, <em>at any stage.</em>
-              </>
-            }
-            text="Whatever the sector, projects usually fall into one of these shapes. Each has its own approval path."
+          <SectionTitle
+            center
+            label="Project Types"
+            title="Every Kind of Project, at Any Stage"
+            text="Whatever the sector, most projects fall into one of these categories. Each has its own approval path."
           />
-          <ol className="mt-14 border-t border-ink/80">
+          <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projectTypes.map((p, i) => (
-              <li
-                key={p.title}
-                className="reveal group grid gap-4 border-b border-line py-8 transition-colors md:grid-cols-12 md:items-baseline md:py-10"
-              >
-                <span className="display text-5xl text-forest-3/40 transition-colors group-hover:text-saffron-2 md:col-span-2 md:text-6xl">
-                  0{i + 1}
+              <li key={p.title} className="card card-hover flex gap-5 p-6">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-navy-700 font-heading font-bold text-gold">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="display text-3xl md:col-span-4 md:text-4xl">{p.title}</h3>
-                <p className="text-lg leading-relaxed text-ink-2 md:col-span-6">{p.text}</p>
+                <div>
+                  <h3 className="text-lg font-semibold">{p.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-muted">{p.text}</p>
+                </div>
               </li>
             ))}
+            <li className="flex flex-col justify-center rounded-lg bg-navy-700 p-6 text-white">
+              <h3 className="text-lg font-semibold !text-white">Don&apos;t see your sector?</h3>
+              <p className="mt-1.5 leading-relaxed text-white/75">
+                These are the sectors we work in most often, not the limit of what we do.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-4 inline-flex items-center gap-2 font-heading text-sm font-semibold text-gold"
+              >
+                Contact Us <ArrowRight className="h-4 w-4" />
+              </Link>
+            </li>
           </ol>
         </div>
       </section>
 
-      <CtaBand
-        title={
-          <>
-            Don&apos;t see your <em>sector?</em>
-          </>
-        }
-        text="The lists above are where we work most often, not the limit of what we do. If your project needs approvals, funding or incentives, we'd like to hear about it."
-      />
+      <CtaBand />
     </>
   );
 }
